@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Honey Bridge</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        honeyGold: '#D99A2B',
+                        honeyBrown: '#A56716',
+                        warmCream: '#F5F1EC',
+                        softBeige: '#EAE4DD',
+                        darkText: '#3B2A1A',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(165, 103, 22, 0.08)',
+                        'hover': '0 10px 30px rgba(217, 154, 43, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations -->
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #3B2A1A; background-color: #F5F1EC; }
+        h1, h2, h3, h4, h5, h6, .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Accordion transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-warmCream/95 backdrop-blur-sm z-50 shadow-sm border-b border-softBeige transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="bg-white p-1 rounded-full shadow-sm border border-honeyGold/10 group-hover:border-honeyGold/30 transition-all">
+                            <img src="logo.png" 
+                                alt="The Honey Bridge Logo" 
+                                class="h-10 w-10 object-cover rounded-full">
+                        </div>
+                        
+                        <div class="flex flex-col">
+                            <span class="font-poppins font-bold text-xl text-darkText tracking-tight leading-none">
+                                The Honey <span class="text-honeyGold">Bridge</span>
+                            </span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-honeyBrown font-semibold leading-tight mt-1">
+                                Education Service
+                            </span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-darkText hover:text-honeyGold font-medium transition-colors">Home</a>
+                    <a href="#about" class="text-darkText hover:text-honeyGold font-medium transition-colors">About</a>
+                    <a href="#teachers" class="text-darkText hover:text-honeyGold font-medium transition-colors">Teachers</a>
+                    <a href="#students" class="text-darkText hover:text-honeyGold font-medium transition-colors">Students</a>
+                    <a href="#subjects" class="text-darkText hover:text-honeyGold font-medium transition-colors">Subjects</a>
+                    <a href="#contact" class="bg-honeyGold hover:bg-honeyBrown text-white px-5 py-2.5 rounded-full font-medium transition-all transform hover:-translate-y-0.5 shadow-sm">Contact Us</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-darkText hover:text-honeyGold focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-warmCream border-t border-softBeige shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-darkText font-medium">Home</a>
+                <a href="#about" class="block px-3 py-2 text-darkText font-medium">About</a>
+                <a href="#teachers" class="block px-3 py-2 text-darkText font-medium">Teachers</a>
+                <a href="#students" class="block px-3 py-2 text-darkText font-medium">Students</a>
+                <a href="#subjects" class="block px-3 py-2 text-darkText font-medium">Subjects</a>
+                <a href="#contact" class="block px-3 py-2 text-honeyGold font-medium">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <!-- Subtle Background Gradients -->
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-honeyGold/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-honeyBrown/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div class="mb-20 lg:mb-0 fade-in">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-softBeige text-honeyBrown font-medium text-sm mb-6 border border-honeyGold/20">
+                        <i class="fa-solid fa-star text-honeyGold mr-1"></i> A sweet bridge to academic success
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-poppins text-darkText leading-tight mb-6">
+                        Connecting Students with <span class="text-honeyGold">Trusted Teachers</span>
+                    </h1>
+                    <p class="text-lg text-darkText/80 mb-8 max-w-lg leading-relaxed">
+                        Find experienced and verified educators for personalized learning, exam preparation, and academic success.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#students" class="bg-honeyGold hover:bg-honeyBrown text-white text-center px-8 py-3.5 rounded-full font-semibold transition-all transform hover:-translate-y-1 hover:shadow-hover">
+                            Find a Teacher
+                        </a>
+                        <a href="#teachers" class="bg-transparent border-2 border-honeyGold text-honeyBrown hover:bg-honeyGold hover:text-white text-center px-8 py-3.5 rounded-full font-semibold transition-all transform hover:-translate-y-1">
+                            Register as a Teacher
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Visual -->
+                <div class="relative fade-in">
+                    <!-- Decorative bridge arc -->
+                    <div class="absolute inset-0 border-t-4 border-honeyGold/30 rounded-t-[100px] transform -translate-y-8 scale-105 z-0"></div>
+                    
+                    <div class="relative bg-white p-2 rounded-[2rem] shadow-hover z-10">
+                        <img src="Students_learning.avif" alt="Students learning" class="rounded-[1.5rem] w-full h-[400px] object-cover">
+                    </div>
+
+                    <!-- Floating Badges -->
+                    <div class="absolute top-10 -left-6 bg-white p-4 rounded-xl shadow-soft flex items-center gap-3 animate-bounce z-20" style="animation-duration: 3s;">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium">100% Secure</p>
+                            <p class="font-bold text-darkText text-sm">Verified Teachers</p>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-10 -right-6 bg-white p-4 rounded-xl shadow-soft flex items-center gap-3 animate-bounce z-20" style="animation-duration: 4s; animation-delay: 1s;">
+                        <div class="w-10 h-10 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown">
+                            <i class="fa-solid fa-laptop"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-darkText text-sm">Online & In-Person</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 gap-16 items-center fade-in">
+                <div class="order-2 lg:order-1 mt-10 lg:mt-0 relative">
+                    <div class="absolute -inset-4 bg-softBeige rounded-3xl transform rotate-3 z-0"></div>
+                    <img src="Teacher_and_student.jpeg" alt="Teacher and student" class="relative z-10 rounded-2xl shadow-soft object-cover h-[450px] w-full">
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-sm font-bold text-honeyGold uppercase tracking-wider mb-2">About Us</h2>
+                    <h3 class="text-3xl md:text-4xl font-poppins font-bold text-darkText mb-6">Building a Sweet & Reliable Bridge to Knowledge</h3>
+                    <p class="text-darkText/80 mb-6 leading-relaxed">
+                        The Honey Bridge is an education service platform designed to connect students with qualified teachers for high-quality learning experiences. 
+                    </p>
+                    <p class="text-darkText/80 mb-8 leading-relaxed">
+                        Managed by an experienced IT lecturer active in education since 2021, our mission is to create a trusted learning environment where students can easily access skilled educators, and teachers can grow their teaching opportunities.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown"><i class="fa-solid fa-shield-halved"></i></div>
+                            <span class="font-semibold text-darkText">Trust</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown"><i class="fa-solid fa-medal"></i></div>
+                            <span class="font-semibold text-darkText">Quality Education</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown"><i class="fa-solid fa-earth-americas"></i></div>
+                            <span class="font-semibold text-darkText">Accessibility</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown"><i class="fa-solid fa-user-graduate"></i></div>
+                            <span class="font-semibold text-darkText">Student Success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 bg-warmCream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-darkText mb-4">Why Choose The Honey Bridge?</h2>
+                <p class="text-darkText/80 max-w-2xl mx-auto">We provide a seamless, secure, and supportive environment for both learners and educators.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Cards -->
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-hover transition-all transform hover:-translate-y-1 fade-in">
+                    <div class="w-14 h-14 rounded-xl bg-softBeige flex items-center justify-center text-honeyBrown text-2xl mb-6">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h4 class="font-poppins font-bold text-lg mb-2">Verified Teachers</h4>
+                    <p class="text-sm text-darkText/70">Every educator goes through a strict verification process to ensure quality.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-hover transition-all transform hover:-translate-y-1 fade-in" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 rounded-xl bg-softBeige flex items-center justify-center text-honeyBrown text-2xl mb-6">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                    <h4 class="font-poppins font-bold text-lg mb-2">Personalized Learning</h4>
+                    <p class="text-sm text-darkText/70">Tailored educational experiences to meet every student's unique needs.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-hover transition-all transform hover:-translate-y-1 fade-in" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 rounded-xl bg-softBeige flex items-center justify-center text-honeyBrown text-2xl mb-6">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h4 class="font-poppins font-bold text-lg mb-2">Flexible Scheduling</h4>
+                    <p class="text-sm text-darkText/70">Book classes at times that work best for your busy lifestyle.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-soft hover:shadow-hover transition-all transform hover:-translate-y-1 fade-in" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 rounded-xl bg-softBeige flex items-center justify-center text-honeyBrown text-2xl mb-6">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+                    <h4 class="font-poppins font-bold text-lg mb-2">Exam Prep Support</h4>
+                    <p class="text-sm text-darkText/70">Targeted guidance for standardized tests and school examinations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Registration Section -->
+    <section id="teachers" class="py-20 bg-[#3B2A1A] text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-honeyGold/20 rounded-full blur-3xl"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-4">Become a Teacher at The Honey Bridge</h2>
+                <p class="text-warmCream/80 max-w-2xl mx-auto">Join our growing educational community and connect with students looking for quality learning support.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Profile Requirements -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 fade-in">
+                    <h3 class="text-xl font-poppins font-semibold text-honeyGold mb-6"><i class="fa-solid fa-id-card mr-2"></i> Profile Setup</h3>
+                    <ul class="space-y-3 text-sm text-warmCream/90">
+                        <li><i class="fa-solid fa-check text-honeyGold mr-2"></i> Full Name & Contact Info</li>
+                        <li><i class="fa-solid fa-check text-honeyGold mr-2"></i> Highest Qualification</li>
+                        <li><i class="fa-solid fa-check text-honeyGold mr-2"></i> Teaching Experience</li>
+                        <li><i class="fa-solid fa-check text-honeyGold mr-2"></i> Subject Expertise</li>
+                        <li><i class="fa-solid fa-check text-honeyGold mr-2"></i> Availability & Formats</li>
+                    </ul>
+                </div>
+
+                <!-- Subjects & Formats -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 fade-in" style="transition-delay: 100ms;">
+                    <h3 class="text-xl font-poppins font-semibold text-honeyGold mb-6"><i class="fa-solid fa-book-open mr-2"></i> What You Can Teach</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-white/5 px-3 py-1 rounded-full text-xs">Math</span>
+                        <span class="bg-white/5 px-3 py-1 rounded-full text-xs">Science</span>
+                        <span class="bg-white/5 px-3 py-1 rounded-full text-xs">IT & Coding</span>
+                        <span class="bg-white/5 px-3 py-1 rounded-full text-xs">Languages</span>
+                    </div>
+                    <p class="text-sm text-warmCream/90 mt-4 mb-2 font-semibold">Formats:</p>
+                    <p class="text-xs text-warmCream/70">1-on-1, Group, Online Video, In-Person</p>
+                </div>
+
+                <!-- Exam Prep -->
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/10 fade-in" style="transition-delay: 200ms;">
+                    <h3 class="text-xl font-poppins font-semibold text-honeyGold mb-6"><i class="fa-solid fa-graduation-cap mr-2"></i> Exam Preparation</h3>
+                    <ul class="space-y-3 text-sm text-warmCream/90">
+                        <li><i class="fa-solid fa-caret-right text-honeyGold mr-2"></i> IELTS / TOEFL</li>
+                        <li><i class="fa-solid fa-caret-right text-honeyGold mr-2"></i> SAT / ACT</li>
+                        <li><i class="fa-solid fa-caret-right text-honeyGold mr-2"></i> IGCSE / A-Levels</li>
+                        <li><i class="fa-solid fa-caret-right text-honeyGold mr-2"></i> GED</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Verification Timeline -->
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-lg fade-in">
+                <h3 class="text-2xl font-poppins font-bold text-darkText text-center mb-10">Simple Verification Process</h3>
+                
+                <div class="flex flex-col md:flex-row justify-between items-center relative">
+                    <!-- Connecting line -->
+                    <div class="hidden md:block absolute top-8 left-0 w-full h-1 bg-softBeige z-0"></div>
+                    
+                    <div class="relative z-10 flex flex-col items-center text-center mb-8 md:mb-0 max-w-[200px]">
+                        <div class="w-16 h-16 rounded-full bg-honeyGold text-white flex items-center justify-center text-2xl font-bold mb-4 shadow-md">1</div>
+                        <h4 class="font-bold text-darkText mb-2">Register</h4>
+                        <p class="text-xs text-darkText/70">Create your profile and set your own tuition fees.</p>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col items-center text-center mb-8 md:mb-0 max-w-[200px]">
+                        <div class="w-16 h-16 rounded-full bg-honeyGold text-white flex items-center justify-center text-2xl font-bold mb-4 shadow-md">2</div>
+                        <h4 class="font-bold text-darkText mb-2">Submit Credentials</h4>
+                        <p class="text-xs text-darkText/70">Upload certifications and wait for admin verification.</p>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col items-center text-center max-w-[200px]">
+                        <div class="w-16 h-16 rounded-full bg-honeyGold text-white flex items-center justify-center text-2xl font-bold mb-4 shadow-md">3</div>
+                        <h4 class="font-bold text-darkText mb-2">Get Verified</h4>
+                        <p class="text-xs text-darkText/70">Receive your Verified TeacherID and become visible to students.</p>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-softBeige/50 rounded-xl p-6 border-l-4 border-honeyGold">
+                    <h4 class="font-bold text-darkText mb-2"><i class="fa-solid fa-circle-info text-honeyBrown mr-2"></i> Important Notes</h4>
+                    <p class="text-sm text-darkText/80 mb-1">• Teachers determine their own tuition fees.</p>
+                    <p class="text-sm text-darkText/80 mb-1">• The Honey Bridge collects a <strong>30% service commission only for the first month</strong> of a successful booking.</p>
+                    <p class="text-sm text-darkText/80">• Teachers become visible to students only after admin verification.</p>
+                </div>
+
+                <div class="text-center mt-10">
+                    <a href="https://forms.gle/U63949byoQRTXH7f7" 
+                    target="_blank" 
+                    class="inline-flex items-center gap-2 bg-honeyGold hover:bg-honeyBrown text-white px-8 py-4 rounded-full font-bold transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_rgba(217,154,43,0.25)] hover:shadow-[0_15px_30px_rgba(165,103,22,0.4)] group">
+                        <span>Register as a Teacher Now</span>
+                        
+                        <i class="fa-solid fa-chevron-right text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Experience Section -->
+    <section id="students" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 gap-16 items-center fade-in">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-poppins font-bold text-darkText mb-6">Find the Right Teacher for Your Learning Journey</h2>
+                    <p class="text-darkText/80 mb-8 leading-relaxed">
+                        Students can connect with trusted and experienced educators for personalized and effective learning. Whether you need help catching up, pushing ahead, or preparing for a big exam, we have the right teacher for you.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-honeyGold mt-1 mr-3 text-lg"></i>
+                            <span class="text-darkText font-medium">Access to verified and reviewed teachers</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-honeyGold mt-1 mr-3 text-lg"></i>
+                            <span class="text-darkText font-medium">Flexible online and in-person class options</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-honeyGold mt-1 mr-3 text-lg"></i>
+                            <span class="text-darkText font-medium">Specialized subject guidance & exam prep support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-circle-check text-honeyGold mt-1 mr-3 text-lg"></i>
+                            <span class="text-darkText font-medium">Safe and reliable communication platform</span>
+                        </li>
+                    </ul>
+
+                    <a href="https://www.facebook.com/TheHoneyBridge" 
+                    target="_blank" 
+                    class="inline-flex items-center gap-2 bg-honeyGold hover:bg-honeyBrown text-white px-8 py-4 rounded-full font-bold transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_rgba(217,154,43,0.25)] hover:shadow-[0_15px_30px_rgba(165,103,22,0.4)] group">
+                        <span>Find Your Teacher Today</span>
+                        
+                        <i class="fa-solid fa-chevron-right text-sm transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+                
+                <div class="mt-12 lg:mt-0 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="Student_studying.avif" alt="Student studying" class="rounded-2xl shadow-soft w-full h-48 object-cover mt-8">
+                        <img src="Writing_notes.avif" alt="Writing notes" class="rounded-2xl shadow-soft w-full h-48 object-cover">
+                        <img src="Online_class.avif" alt="Online class" class="rounded-2xl shadow-soft w-full h-48 object-cover col-span-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects" class="py-20 bg-warmCream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-darkText mb-4">Explore Subjects & Learning Areas</h2>
+                <p class="text-darkText/80 max-w-2xl mx-auto">From foundational subjects to advanced exam preparation, find experts in every field.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+                <!-- Subject Cards -->
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in">
+                    <i class="fa-solid fa-calculator text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Mathematics</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 50ms;">
+                    <i class="fa-solid fa-book text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">English</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 100ms;">
+                    <i class="fa-solid fa-flask text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Science</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 150ms;">
+                    <i class="fa-solid fa-atom text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Physics</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 200ms;">
+                    <i class="fa-solid fa-vial text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Chemistry</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 250ms;">
+                    <i class="fa-solid fa-leaf text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Biology</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 300ms;">
+                    <i class="fa-solid fa-landmark text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">History</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 350ms;">
+                    <i class="fa-solid fa-users text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Social Studies</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 400ms;">
+                    <i class="fa-solid fa-code text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">IT & Coding</h4>
+                </div>
+                <div class="bg-white py-6 px-4 rounded-2xl text-center shadow-sm hover:shadow-md transition-all transform hover:-translate-y-2 cursor-pointer border border-softBeige fade-in" style="transition-delay: 450ms;">
+                    <i class="fa-solid fa-language text-3xl text-honeyGold mb-3"></i>
+                    <h4 class="font-poppins font-semibold text-darkText text-sm">Foreign Languages</h4>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center fade-in">
+                <span class="inline-block bg-honeyGold/10 text-honeyBrown px-6 py-2 rounded-full font-medium text-sm">
+                    + Comprehensive Exam Preparation (IELTS, SAT, IGCSE, GED & more)
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-darkText mb-4">How It Works</h2>
+                <p class="text-darkText/80">Connecting is simple, whether you are ready to learn or ready to teach.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- For Students -->
+                <div class="bg-warmCream p-8 rounded-3xl fade-in">
+                    <h3 class="text-2xl font-poppins font-bold text-honeyBrown mb-8 text-center border-b border-honeyGold/20 pb-4">For Students</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-honeyGold flex-shrink-0 flex items-center justify-center font-bold shadow-sm">1</div>
+                            <div>
+                                <h4 class="font-bold text-darkText">Browse or Request</h4>
+                                <p class="text-sm text-darkText/70 mt-1">Search through profiles or request your specific learning needs.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-honeyGold flex-shrink-0 flex items-center justify-center font-bold shadow-sm">2</div>
+                            <div>
+                                <h4 class="font-bold text-darkText">Connect with Educators</h4>
+                                <p class="text-sm text-darkText/70 mt-1">Review verified profiles, select your match, and schedule classes.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-honeyGold flex-shrink-0 flex items-center justify-center font-bold shadow-sm">3</div>
+                            <div>
+                                <h4 class="font-bold text-darkText">Start Learning</h4>
+                                <p class="text-sm text-darkText/70 mt-1">Begin your personalized learning journey with confidence.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- For Teachers -->
+                <div class="bg-warmCream p-8 rounded-3xl fade-in" style="transition-delay: 100ms;">
+                    <h3 class="text-2xl font-poppins font-bold text-honeyBrown mb-8 text-center border-b border-honeyGold/20 pb-4">For Teachers</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-honeyGold flex-shrink-0 flex items-center justify-center font-bold shadow-sm">1</div>
+                            <div>
+                                <h4 class="font-bold text-darkText">Register Profile</h4>
+                                <p class="text-sm text-darkText/70 mt-1">Sign up and detail your expertise, availability, and fees.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-honeyGold flex-shrink-0 flex items-center justify-center font-bold shadow-sm">2</div>
+                            <div>
+                                <h4 class="font-bold text-darkText">Submit Documents</h4>
+                                <p class="text-sm text-darkText/70 mt-1">Provide credentials for admin review to get your Verified badge.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white text-honeyGold flex-shrink-0 flex items-center justify-center font-bold shadow-sm">3</div>
+                            <div>
+                                <h4 class="font-bold text-darkText">Get Connected</h4>
+                                <p class="text-sm text-darkText/70 mt-1">Become visible to students actively seeking your specific skills.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-softBeige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-darkText mb-4">Sweet Words from Our Community</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm relative fade-in">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-warmCream"></i>
+                    <div class="mb-6">
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                    </div>
+                    <p class="text-darkText/80 italic mb-6">"The Honey Bridge helped me find an amazing tutor who improved my confidence and grades immensely."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-honeyGold/20 rounded-full flex items-center justify-center text-honeyBrown font-bold">H</div>
+                        <div>
+                            <h5 class="font-bold text-darkText text-sm">Hnin Ain Za Li</h5>
+                            <p class="text-xs text-darkText/60">Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm relative fade-in" style="transition-delay: 100ms;">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-warmCream"></i>
+                    <div class="mb-6">
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                    </div>
+                    <p class="text-darkText/80 italic mb-6">"As a parent, peace of mind is priceless. I appreciate the professional and verified teachers on the platform."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-honeyGold/20 rounded-full flex items-center justify-center text-honeyBrown font-bold">S</div>
+                        <div>
+                            <h5 class="font-bold text-darkText text-sm">Su</h5>
+                            <p class="text-xs text-darkText/60">Parent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm relative fade-in" style="transition-delay: 200ms;">
+                    <i class="fa-solid fa-quote-right absolute top-6 right-8 text-4xl text-warmCream"></i>
+                    <div class="mb-6">
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                        <i class="fa-solid fa-star text-honeyGold"></i>
+                    </div>
+                    <p class="text-darkText/80 italic mb-6">"The platform makes it incredibly easy to manage my schedule and connect with serious, dedicated students."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-honeyGold/20 rounded-full flex items-center justify-center text-honeyBrown font-bold">T</div>
+                        <div>
+                            <h5 class="font-bold text-darkText text-sm">Thant Thitsar Aung</h5>
+                            <p class="text-xs text-darkText/60">Teacher</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl font-poppins font-bold text-darkText mb-4">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4 fade-in">
+                <!-- FAQ Item -->
+                <div class="border border-softBeige rounded-2xl overflow-hidden bg-warmCream/30">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-darkText">How are teachers verified?</span>
+                        <i class="fa-solid fa-chevron-down text-honeyGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="text-darkText/80 text-sm pb-4 pt-2">All teachers must submit their certifications, credentials, and ID for review. Our administration team manually checks these documents before granting a Verified TeacherID and making the profile visible to students.</p>
+                    </div>
+                </div>
+
+                <div class="border border-softBeige rounded-2xl overflow-hidden bg-warmCream/30">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-darkText">Are online classes available?</span>
+                        <i class="fa-solid fa-chevron-down text-honeyGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="text-darkText/80 text-sm pb-4 pt-2">Yes! The Honey Bridge supports various formats including online video classes, in-person tutoring, 1-on-1 sessions, and group classes depending on the teacher's offerings.</p>
+                    </div>
+                </div>
+
+                <div class="border border-softBeige rounded-2xl overflow-hidden bg-warmCream/30">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-darkText">Can students choose their preferred teacher?</span>
+                        <i class="fa-solid fa-chevron-down text-honeyGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="text-darkText/80 text-sm pb-4 pt-2">Absolutely. Students have full freedom to browse verified teacher profiles, read about their experience, and choose the educator that best fits their learning style and needs.</p>
+                    </div>
+                </div>
+
+                <div class="border border-softBeige rounded-2xl overflow-hidden bg-warmCream/30">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-darkText">Do teachers set their own fees?</span>
+                        <i class="fa-solid fa-chevron-down text-honeyGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="text-darkText/80 text-sm pb-4 pt-2">Yes, teachers have complete control over their tuition fees. The platform only takes a 30% service commission for the first month of a successful booking.</p>
+                    </div>
+                </div>
+                
+                <div class="border border-softBeige rounded-2xl overflow-hidden bg-warmCream/30">
+                    <button class="faq-toggle w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-darkText">Is there support for exam preparation?</span>
+                        <i class="fa-solid fa-chevron-down text-honeyGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="text-darkText/80 text-sm pb-4 pt-2">Yes, many of our verified educators specialize in major exams including IELTS, TOEFL, SAT, ACT, IGCSE, A-Levels, and GED.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-warmCream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-lg overflow-hidden fade-in">
+                <div class="lg:grid lg:grid-cols-2">
+                    <!-- Contact Info -->
+                    <div class="bg-[#3B2A1A] text-white p-10 lg:p-16 relative overflow-hidden">
+                        <div class="absolute bottom-0 right-0 w-64 h-64 bg-honeyGold/20 rounded-full blur-3xl"></div>
+                        
+                        <h2 class="text-3xl font-poppins font-bold mb-6 relative z-10">Get in Touch</h2>
+                        <p class="text-warmCream/80 mb-10 relative z-10">Have questions about joining as a teacher or finding the perfect tutor? We are here to help you cross the bridge to success.</p>
+                        
+                        <div class="space-y-8 relative z-10">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-phone text-honeyGold text-xl"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-warmCream mb-1">Call Us</h5>
+                                    <p class="text-white/80">+959 402 938 502</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-brands fa-facebook-f text-honeyGold text-xl"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-warmCream mb-1">Facebook</h5>
+                                    <p class="text-white/80">@TheHoneyBridge</p>
+                                    <button class="mt-2 text-sm bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded-full transition-colors flex items-center gap-2">
+                                        <i class="fa-brands fa-facebook-messenger"></i> Message Us
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Inquiry Form -->
+                    <div class="p-10 lg:p-16">
+                        <h3 class="text-2xl font-poppins font-bold text-darkText mb-6">Send a Quick Inquiry</h3>
+                        <form class="space-y-6" onsubmit="event.preventDefault();">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-darkText/80 mb-2">First Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-softBeige focus:ring-2 focus:ring-honeyGold focus:border-honeyGold outline-none transition-all bg-warmCream/30" placeholder="Su">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-darkText/80 mb-2">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-softBeige focus:ring-2 focus:ring-honeyGold focus:border-honeyGold outline-none transition-all bg-warmCream/30" placeholder="Su">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-darkText/80 mb-2">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-xl border border-softBeige focus:ring-2 focus:ring-honeyGold focus:border-honeyGold outline-none transition-all bg-warmCream/30" placeholder="+959 402 938 502">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-darkText/80 mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-softBeige focus:ring-2 focus:ring-honeyGold focus:border-honeyGold outline-none transition-all bg-warmCream/30 resize-none" placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button class="w-full bg-honeyGold hover:bg-honeyBrown text-white py-4 rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-md">
+                                Contact Us Today
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkText text-white pt-16 pb-8 border-t-4 border-honeyGold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-6 group">
+                        <div class="bg-white/10 p-1 rounded-full border border-white/10 group-hover:border-honeyGold/50 transition-all">
+                            <img src="logo.png" 
+                                alt="The Honey Bridge Logo" 
+                                class="h-10 w-10 object-cover rounded-full">
+                        </div>
+                        
+                        <div class="flex flex-col">
+                            <span class="font-poppins font-bold text-xl text-white tracking-tight leading-none">
+                                The Honey <span class="text-honeyGold">Bridge</span>
+                            </span>
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-honeyGold/80 font-semibold leading-tight mt-1">
+                                Education Service
+                            </span>
+                        </div>
+                    </a>
+                    <p class="text-white/60 text-sm max-w-sm mb-6">Connecting learners with experienced educators to foster academic success in a trusted environment.</p>
+                </div>
+                <div>
+                    <h4 class="font-poppins font-semibold mb-4 text-honeyGold">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-white/70">
+                        <li><a href="#about" class="hover:text-honeyGold transition-colors">About Us</a></li>
+                        <li><a href="#teachers" class="hover:text-honeyGold transition-colors">For Teachers</a></li>
+                        <li><a href="#students" class="hover:text-honeyGold transition-colors">For Students</a></li>
+                        <li><a href="#subjects" class="hover:text-honeyGold transition-colors">Subjects</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-poppins font-semibold mb-4 text-honeyGold">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/TheHoneyBridge" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-honeyGold transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-sm text-white/50 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 The Honey Bridge. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <a href="#home" class="fixed bottom-6 right-6 w-12 h-12 bg-honeyGold text-white rounded-full flex items-center justify-center shadow-lg hover:bg-honeyBrown transition-all transform hover:-translate-y-1 z-50">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                // Close other open accordions
+                document.querySelectorAll('.accordion-content').forEach(item => {
+                    if (item !== content) {
+                        item.classList.remove('open');
+                        item.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                content.classList.toggle('open');
+                
+                if (content.classList.contains('open')) {
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Optional: stop observing once animated
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((element) => {
+            observer.observe(element);
+        });
+
+        // Sticky Nav styling on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
