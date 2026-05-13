@@ -152,31 +152,35 @@
                 </div>
 
                 <!-- Hero Visual -->
-                <div class="relative fade-in">
-                    <!-- Decorative bridge arc -->
-                    <div class="absolute inset-0 border-t-4 border-honeyGold/30 rounded-t-[100px] transform -translate-y-8 scale-105 z-0"></div>
+                <div class="relative fade-in px-4 lg:px-0">
+                    <!-- Decorative bridge arc - Hidden on small screens to prevent layout overflow -->
+                    <div class="hidden md:block absolute inset-0 border-t-4 border-honeyGold/30 rounded-t-[100px] transform -translate-y-8 scale-105 z-0"></div>
                     
-                    <div class="relative bg-white p-2 rounded-[2rem] shadow-hover z-10">
-                        <img src="Students_learning.avif" alt="Students learning" class="rounded-[1.5rem] w-full h-[400px] object-cover">
+                    <div class="relative bg-white p-2 rounded-[1.5rem] lg:rounded-[2rem] shadow-hover z-10">
+                        <!-- Responsive Height: 250px on mobile, 400px on desktop -->
+                        <img src="Students_learning.avif" alt="Students learning" class="rounded-[1rem] lg:rounded-[1.5rem] w-full h-[250px] md:h-[300px] lg:h-[400px] object-cover">
                     </div>
 
                     <!-- Floating Badges -->
-                    <div class="absolute top-10 -left-6 bg-white p-4 rounded-xl shadow-soft flex items-center gap-3 animate-bounce z-20" style="animation-duration: 3s;">
-                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
-                            <i class="fa-solid fa-check"></i>
+                    
+                    <!-- Top Left Badge: Smaller text and scale on mobile -->
+                    <div class="absolute top-4 -left-2 lg:top-10 lg:-left-3 bg-white p-2 lg:p-4 rounded-xl shadow-soft flex items-center gap-2 lg:gap-3 animate-bounce z-20" style="animation-duration: 3s;">
+                        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fa-solid fa-check text-xs lg:text-base"></i>
                         </div>
                         <div>
-                            <p class="text-xs text-gray-500 font-medium">100% Secure</p>
-                            <p class="font-bold text-darkText text-sm">Verified Teachers</p>
+                            <p class="hidden xs:block text-[10px] lg:text-xs text-gray-500 font-medium">100% Secure</p>
+                            <p class="font-bold text-darkText text-[10px] lg:text-sm">Verified Teachers</p>
                         </div>
                     </div>
 
-                    <div class="absolute bottom-10 -right-6 bg-white p-4 rounded-xl shadow-soft flex items-center gap-3 animate-bounce z-20" style="animation-duration: 4s; animation-delay: 1s;">
-                        <div class="w-10 h-10 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown">
-                            <i class="fa-solid fa-laptop"></i>
+                    <!-- Bottom Right Badge: Positioned safely -->
+                    <div class="absolute bottom-4 -right-2 lg:bottom-10 lg:-right-3 bg-white p-2 lg:p-4 rounded-xl shadow-soft flex items-center gap-2 lg:gap-3 animate-bounce z-20" style="animation-duration: 4s; animation-delay: 1s;">
+                        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-honeyGold/20 flex items-center justify-center text-honeyBrown">
+                            <i class="fa-solid fa-laptop text-xs lg:text-base"></i>
                         </div>
                         <div>
-                            <p class="font-bold text-darkText text-sm">Online & In-Person</p>
+                            <p class="font-bold text-darkText text-[10px] lg:text-sm">Online & In-Person</p>
                         </div>
                     </div>
                 </div>
@@ -189,8 +193,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="lg:grid lg:grid-cols-2 gap-16 items-center fade-in">
                 <div class="order-2 lg:order-1 mt-10 lg:mt-0 relative">
-                    <div class="absolute -inset-4 bg-softBeige rounded-3xl transform rotate-3 z-0"></div>
-                    <img src="Teacher_and_student.jpeg" alt="Teacher and student" class="relative z-10 rounded-2xl shadow-soft object-cover h-[450px] w-full">
+                    <div class="absolute -inset-2 lg:-inset-4 bg-softBeige rounded-3xl transform rotate-3 z-0"></div>
+                    
+                    <img src="Teacher_and_student.jpeg" 
+                        alt="Teacher and student" 
+                        class="relative z-10 rounded-2xl shadow-soft object-cover h-[250px] lg:h-[450px] w-4/5 mx-auto lg:w-full">
                 </div>
                 <div class="order-1 lg:order-2">
                     <h2 class="text-sm font-bold text-honeyGold uppercase tracking-wider mb-2 mt-5">About Us</h2>
